@@ -1,0 +1,10 @@
+services:
+  pinturillo:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MAX_PLAYERS: 8
+      TURN_SECONDS: 75
+      TOTAL_ROUNDS: 3

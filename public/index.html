@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinturillo LAN</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">LAN Party</p>
+          <h1>Pinturillo LAN</h1>
+          <p class="subtitle">Sala privada para hasta 8 jugadores en la misma red.</p>
+        </div>
+        <div id="statusBadge" class="status-badge">Sin conectar</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel lobby-panel">
+          <div class="panel-header">
+            <h2>Acceso</h2>
+            <p>Crea una sala o entra con un código.</p>
+          </div>
+
+          <div class="lobby-intro">
+            <div>
+              <p class="card-kicker">Punto de encuentro</p>
+              <p class="card-text">Prepara la ronda, comparte el código y mantén a mano los controles clave del lobby.</p>
+            </div>
+            <div class="lobby-glance">
+              <div class="glance-chip">
+                <span class="glance-label">Capacidad</span>
+                <strong>8 jugadores</strong>
+              </div>
+              <div class="glance-chip">
+                <span class="glance-label">Conexión</span>
+                <strong>Local</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="access-stack">
+            <label class="field">
+              <span>Nombre</span>
+              <input id="nameInput" maxlength="24" placeholder="Tu nombre" />
+            </label>
+
+            <div class="access-card">
+              <div class="access-card-copy">
+                <p class="card-kicker">Nueva partida</p>
+                <p class="card-text">Abre la sala y comparte el código con el resto.</p>
+              </div>
+              <button id="createButton" class="primary wide-button">Crear sala</button>
+            </div>
+
+            <div class="access-card join-card">
+              <div class="access-card-copy">
+                <p class="card-kicker">Entrar a sala</p>
+                <p class="card-text">Escribe el código para unirte al lobby activo.</p>
+              </div>
+              <div class="join-box">
+                <label class="field compact-field">
+                  <span>Código de sala</span>
+                  <input id="roomCodeInput" maxlength="4" placeholder="ABCD" />
+                </label>
+                <button id="joinButton" class="wide-button">Unirse</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card">
+            <div class="room-card-top">
+              <div>
+                <p class="room-label">Sala activa</p>
+                <p id="roomCodeValue" class="room-code">----</p>
+              </div>
+              <div class="room-badge">
+                <span>Estado</span>
+                <strong id="phaseValue" class="phase-text">Esperando sala</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-caption">
+            <span>Controles de partida</span>
+          </div>
+          <div class="actions control-grid">
+            <button id="startButton" class="primary" disabled>Iniciar partida</button>
+            <button id="restartButton" disabled>Reiniciar</button>
+            <button id="nextTurnButton" disabled>Saltar turno</button>
+            <button id="leaveButton" disabled>Salir de la sala</button>
+          </div>
+        </section>
+
+        <section class="panel game-panel">
+          <div class="board-meta">
+            <div>
+              <p class="meta-label">Palabra</p>
+              <p id="wordValue" class="word-value">-</p>
+            </div>
+            <div>
+              <p class="meta-label">Tiempo</p>
+              <p id="timerValue" class="timer-value">0</p>
+            </div>
+            <div>
+              <p class="meta-label">Ronda</p>
+              <p id="roundValue" class="round-value">0 / 3</p>
+            </div>
+          </div>
+
+          <div class="color-bar" id="colorBar">
+            <button class="color-swatch active" data-color="#111111" style="--swatch:#111111"></button>
+            <button class="color-swatch" data-color="#d62828" style="--swatch:#d62828"></button>
+            <button class="color-swatch" data-color="#f77f00" style="--swatch:#f77f00"></button>
+            <button class="color-swatch" data-color="#fcbf49" style="--swatch:#fcbf49"></button>
+            <button class="color-swatch" data-color="#2a9d8f" style="--swatch:#2a9d8f"></button>
+            <button class="color-swatch" data-color="#277da1" style="--swatch:#277da1"></button>
+            <button class="color-swatch" data-color="#6a4c93" style="--swatch:#6a4c93"></button>
+            <button id="clearCanvasButton">Limpiar</button>
+          </div>
+
+          <canvas id="board" width="900" height="560"></canvas>
+          <p id="drawHint" class="draw-hint">Solo el dibujante actual puede usar el canvas.</p>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel sidebar-panel">
+            <div class="panel-header">
+              <h2>Jugadores</h2>
+              <p id="playersCount">0 / 8</p>
+            </div>
+            <ul id="playersList" class="players-list"></ul>
+          </section>
+
+          <section class="panel chat-panel">
+            <div class="panel-header">
+              <h2>Chat</h2>
+              <p>Adivina la palabra y sigue el ritmo de la ronda.</p>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-row">
+              <input id="chatInput" maxlength="120" placeholder="Escribe tu mensaje" />
+              <button id="sendChatButton">Enviar</button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+  </html>
